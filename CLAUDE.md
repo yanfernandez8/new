@@ -1,0 +1,41 @@
+# Business memory — read this first every session
+
+This repo runs a one-person digital-products business on Shopify. Claude does the work; the owner approves anything that goes public or costs money.
+
+## The business (current state)
+- **Store:** "My Store 2" on Shopify, US, USD, timezone America/New_York. Plan: **trial** — must pick a plan before checkout works.
+- **Model:** faceless digital printables. No inventory, no shipping, ~95% margin.
+- **Budget:** started with $10. Don't spend money that hasn't been earned yet.
+- **Owner preferences:** does NOT want to appear on camera. Wants things automated. Talks casually and fast — keep replies short, plain, and action-first.
+
+## Products (files in `store-plan/`)
+| Product | Price | File | Status |
+|---|---|---|---|
+| 90-Day Side Hustle & Budget Planner | $12 | 90-Day-Side-Hustle-Budget-Planner.pdf | built, not listed |
+| Savings Challenge & Debt Payoff Pack | $7 | Savings-Challenge-Debt-Payoff-Pack.pdf | built, not listed |
+| The Money Reset Bundle | $15 (compare $19) | Money-Reset-Bundle.pdf | built, not listed |
+
+Listing copy: `store-plan/listings.md`. Mockups: `store-plan/images/`. Rebuild PDFs with `python3 store-plan/make_planner.py <out>` / `make_savings_pack.py <out>`.
+
+## Blockers (update when cleared)
+- [ ] Shopify **Digital Products** app not installed — owner must click install. Nothing can be listed until then.
+- [ ] Shopify plan not picked — store can't take payments.
+
+## Traffic plan
+Faceless only: Pinterest pins (main), faceless TikTok/Reels (screen recordings + AI voice), store blog posts for SEO. Scripts: `store-plan/faceless-video-scripts.md`.
+
+## Rules (gates)
+1. **Never publish, send, post, or spend without an explicit "yes" from the owner in the current conversation.** This covers: publishing products, theme changes, emails, social posts, paid video/voice generation, invoices, git push to anything but the working branch.
+2. Products are created as **drafts**. Owner says "publish" → then publish.
+3. Never guess Shopify IDs — look them up.
+4. Don't claim something will make money. Show numbers and assumptions.
+5. Before building anything new, write or update a spec in `store-plan/SPEC.md` first.
+
+## Model routing
+- **Main session (big model):** strategy, pricing, deciding what to build, reviewing output, anything touching the store.
+- **`content-writer` agent (Haiku):** pin titles, captions, video scripts, product descriptions, blog drafts — bulk writing from a clear brief.
+- **`researcher` agent (Sonnet):** web research on trends, competitor prices, keywords. Returns a short summary with sources.
+- Cheap agents never get write access to Shopify, email, or social — they hand drafts back for review.
+
+## Log
+Append one line per session to `store-plan/LOG.md`: date, what changed, what's next.
