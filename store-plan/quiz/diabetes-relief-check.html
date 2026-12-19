@@ -1,0 +1,128 @@
+<div id="drc">
+<style>
+#drc{--ink:#1d2b36;--acc:#2a7de1;--soft:#eef5fd;--ok:#1f9d6b;max-width:680px;margin:0 auto;font-family:inherit;color:var(--ink);line-height:1.5}
+#drc *{box-sizing:border-box}
+#drc .card{background:#fff;border:1px solid #dfe7ef;border-radius:16px;padding:24px;margin:16px 0;box-shadow:0 2px 10px rgba(0,0,0,.04)}
+#drc h2{font-size:1.6rem;margin:0 0 6px}#drc h3{margin:0 0 8px;font-size:1.15rem}
+#drc .sub{color:#5a6b78;margin:0 0 14px}
+#drc .bar{height:6px;background:#e6edf4;border-radius:9px;margin:4px 0 18px}#drc .bar i{display:block;height:100%;background:var(--acc);border-radius:9px;transition:width .3s}
+#drc .opts{display:grid;gap:10px}
+#drc .opt{display:flex;gap:10px;align-items:center;text-align:left;width:100%;padding:14px 16px;border:2px solid #dfe7ef;border-radius:12px;background:#fff;font-size:1rem;cursor:pointer;color:var(--ink)}
+#drc .opt:hover{border-color:var(--acc)}#drc .opt.sel{border-color:var(--acc);background:var(--soft)}
+#drc .em{font-size:1.3rem}
+#drc .btn{display:inline-block;background:var(--acc);color:#fff;border:0;border-radius:12px;padding:14px 22px;font-size:1rem;font-weight:600;cursor:pointer;text-decoration:none}
+#drc .btn:disabled{opacity:.4;cursor:default}#drc .ghost{background:none;color:var(--acc);padding:14px 6px}
+#drc .row{display:flex;justify-content:space-between;align-items:center;margin-top:18px}
+#drc .fix{border-left:4px solid var(--acc);padding-left:14px;margin:18px 0}
+#drc .fix ul{margin:6px 0 0;padding-left:20px}
+#drc .tag{display:inline-block;background:var(--soft);color:var(--acc);border-radius:99px;padding:2px 10px;font-size:.8rem;font-weight:600;margin-bottom:6px}
+#drc input[type=email]{width:100%;padding:14px;border:2px solid #dfe7ef;border-radius:12px;font-size:1rem;margin:8px 0}
+#drc .fine{font-size:.8rem;color:#6b7b88}#drc .hide{display:none}
+#drc .offer{background:linear-gradient(135deg,#eef5fd,#f3fbf7);border:1px solid #cfe2f5}
+</style>
+
+<div class="card" id="drc-intro">
+  <h2>The Diabetes Relief Check</h2>
+  <p class="sub">Tell us what's making diabetes harder than it needs to be. In 60 seconds you'll get a plan for your exact situation, made by someone who has type 1 diabetes.</p>
+  <button class="btn" onclick="DRC.start()">Start — it's free</button> <a class="btn ghost" href="#drc-ask" onclick="DRC.skipToAsk();return false">Or just tell us your problem →</a>
+  <p class="fine" style="margin-top:14px">This is about the life-admin side of diabetes: supplies, cost, insurance, reminders. It's not medical advice. For anything about doses, numbers or treatment, talk to your care team.</p>
+</div>
+
+<div class="card hide" id="drc-q">
+  <div class="bar"><i id="drc-prog"></i></div>
+  <h3 id="drc-title"></h3><p class="sub" id="drc-help"></p>
+  <div class="opts" id="drc-opts"></div>
+  <div class="row"><button class="btn ghost" onclick="DRC.back()">← Back</button><button class="btn" id="drc-next" onclick="DRC.next()" disabled>Next</button></div>
+</div>
+
+<div class="hide" id="drc-result">
+  <div class="card"><h2 id="drc-rtitle">Your relief plan</h2><p class="sub" id="drc-rsub"></p><div id="drc-fixes"></div></div>
+
+  <div class="card offer">
+    <span class="tag">Do it for me</span>
+    <h3>T1D Autopilot runs most of this plan for you</h3>
+    <p>It's a Google Sheet you set up once. After that it pops up alerts on your phone and emails you (and a parent or partner if you want) <b>before</b> you run out of sensors, pods or insulin. It also reminds you about your doses at the times you choose, writes insurance letters for you, and keeps track of check-ups. Your data stays in your own Google account.</p>
+    <a class="btn" id="drc-buy" href="/products/t1d-autopilot">See T1D Autopilot →</a>
+  </div>
+
+  <div class="card" id="drc-mail">
+    <h3>Want this plan in your inbox, plus the free Insulin Savings guide?</h3>
+    <form method="post" action="/contact#drc-mail" accept-charset="UTF-8" onsubmit="return DRC.mail(this)">
+      <input type="hidden" name="form_type" value="customer"><input type="hidden" name="utf8" value="✓">
+      <input type="hidden" name="contact[tags]" id="drc-tags" value="relief-check">
+      <input type="email" name="contact[email]" placeholder="you@email.com" required autocomplete="email">
+      <button class="btn" type="submit">Send my plan</button>
+      <p class="fine">We only keep your email and your answers to this quiz, so we can send tips that fit your situation. You can unsubscribe in one click. We never sell your data.</p>
+    </form>
+  </div>
+  <div class="card" id="drc-ask">
+    <span class="tag">Real person, real answer</span>
+    <h3>Something else going on? Tell us in your own words.</h3>
+    <p class="sub">Write down your biggest diabetes headache: insurance, school, work, supplies, money, anything. Someone who lives with type 1 will read it and email you a plan to fix it.</p>
+    <form method="post" action="/contact#drc-ask" accept-charset="UTF-8" onsubmit="return DRC.ask(this)">
+      <input type="hidden" name="form_type" value="contact"><input type="hidden" name="utf8" value="✓">
+      <input type="hidden" name="contact[Quiz answers]" id="drc-answers" value="">
+      <input type="text" name="contact[name]" placeholder="First name" style="width:100%;padding:14px;border:2px solid #dfe7ef;border-radius:12px;font-size:1rem;margin:8px 0">
+      <input type="email" name="contact[email]" placeholder="you@email.com" required autocomplete="email">
+      <textarea name="contact[body]" required rows="5" placeholder="Ex: My insurance stopped covering my Omnipods and I have 6 left. I don't know who to call first." style="width:100%;padding:14px;border:2px solid #dfe7ef;border-radius:12px;font-size:1rem;margin:8px 0;font-family:inherit"></textarea>
+      <button class="btn" type="submit">Send my challenge</button>
+      <p class="fine">We help with the life-admin side: supplies, cost, insurance, school, work, routines. We can't give medical advice. Anything about doses, numbers or symptoms goes to your care team, and emergencies go to 911. Only share what you're comfortable sharing. We only use it to answer you.</p>
+    </form>
+  </div>
+  <p style="text-align:center"><button class="btn ghost" onclick="DRC.restart()">Start over</button></p>
+</div>
+
+<script>
+(function(){
+var Q=[
+ {id:'pain',multi:3,title:"What's making diabetes hardest right now?",help:'Pick up to 3.',opts:[
+  ['supplies','📦','I run out of supplies (sensors, pods, insulin, strips)'],
+  ['forget','⏰','I forget my insulin, sensor changes or site changes'],
+  ['cost','💸','Insulin and supplies cost too much'],
+  ['insurance','📄','Insurance keeps denying or delaying things'],
+  ['new','🌱','I was just diagnosed and feel overwhelmed'],
+  ['kid','🧒','My child has diabetes and keeping track of everything is a lot'],
+  ['travel','✈️','Traveling with diabetes stresses me out'],
+  ['carbs','🍕','Carb counting is exhausting']]},
+ {id:'who',title:'Which one is you?',opts:[
+  ['t1','💙','I have type 1 diabetes'],['t2','💚','I have type 2 and use insulin'],
+  ['t2n','🤍','I have type 2, no insulin'],['parent','👪','I care for someone with diabetes']]},
+ {id:'ins',title:'How do you pay for diabetes stuff?',help:'This changes which savings options fit you.',opts:[
+  ['commercial','🏢','Insurance through work or the marketplace'],['medicare','🇺🇸','Medicare'],
+  ['medicaid','🏥','Medicaid'],['none','🚫','No insurance right now'],['unsure','🤷','Not sure']]}
+];
+var FIX={
+ supplies:{t:'Never run out again',free:['Write down how many unopened sensors, pods and pens you have. Don\'t count the one you\'re wearing.','Find out how many days your pharmacy or supply company takes to deliver. That\'s how early you need to order.','Ask your doctor\'s office to set up auto-refills where you can.'],auto:'Autopilot works out when each supply runs out, based on your delivery time, and nags you to "ORDER TODAY" until you have.'},
+ forget:{t:'Stop forgetting the important stuff',free:['Set a recurring phone alarm for each insulin time and each sensor or site change.','Keep your pen or kit next to something you use every day, like your toothbrush or keys.','Ask your care team whether a smart pen or a pump with built-in reminders could help you. Some log every dose automatically.'],auto:'Autopilot puts your reminders on your phone\'s calendar so they repeat on their own. You pick every time; we never suggest doses.'},
+ cost:{t:'Pay less for insulin',free:{commercial:['Insulin makers (Lilly, Novo Nordisk, Sanofi) have run $35-a-month programs for people with commercial insurance. Search the program name for your brand.','Check whether your state caps insulin copays.'],medicare:['Medicare caps covered insulin at $35 a month. If you\'re paying more, call your plan or 1-800-MEDICARE.'],medicaid:['Medicaid insulin copays are usually very low or $0. Call the number on your card to check yours.'],none:['Insulin makers have offered $35-a-month or free insulin to people without insurance. Search "Lilly Insulin Value Program", "NovoCare" or "Insulins Valyou".','Community health centers may offer sliding-scale prices.'],unsure:['Start at GetInsulin.org (from Beyond Type 1). It matches you to the cheapest way to get your insulin.']},extra:'GetInsulin.org is a free tool that finds your best option. Programs change, so always confirm on the program\'s own site.',auto:'Autopilot\'s Savings Finder lists the options that match your insurance, all in one place.'},
+ insurance:{t:'Fight insurance with less stress',free:['Ask for every denial in writing, along with the policy they used to make it.','Ask your doctor\'s office whether they can file a prior authorization or an appeal for you.','Write down the date, the person\'s name and a reference number for every call.'],auto:'Autopilot fills in ready-made letters (early refill, prior authorization, appeal, formulary exception) with your details.'},
+ 'new':{t:'A calm start after diagnosis',free:['You don\'t have to learn everything this week. Focus on what your care team gave you first.','Find your people: Beyond Type 1 and Breakthrough T1D have free guides and communities.','Ask your care team about a CGM and a pump when you\'re ready. Many newly diagnosed people get one.'],auto:'Autopilot\'s "Start Here" checklist and Care Calendar keep track of appointments and supplies while you get used to everything.'},
+ kid:{t:'Keep track of your child\'s care without a hundred notes',free:['Keep a separate supply kit at school, in the car and in the go-bag, and write down the expiration dates (glucagon expires).','Look up the ADA\'s "Safe at School" resources and 504 plan guide.','Make one shared list that both parents and caregivers can see.'],auto:'Autopilot tracks supplies by location (home, school, bag), warns before glucagon expires, and sends alerts to both parents.'},
+ travel:{t:'Travel without the panic',free:['The ADA suggests packing twice the supplies you expect to need, and keeping them in your carry-on.','Bring a printed list of your supplies and your doctor\'s phone number.','TSA has a disability notification card you can print.'],auto:'Autopilot\'s Travel tab counts exactly what to pack for your trip length, and shows what you\'re short on so you can order it before you go.'},
+ carbs:{t:'Make carb counting less exhausting',free:['Honestly, we don\'t do carb math. That belongs to you and your care team.','Free apps like CalorieKing or Carb Manager look up carbs for you, and some can estimate them from a photo.','Ask your care team whether simpler meal-announcement options (some newer pumps use "small, medium, large") might fit you.'],auto:null}
+};
+var a={pain:[]},i=0,$=function(id){return document.getElementById(id)};
+function show(id){['drc-intro','drc-q','drc-result'].forEach(function(x){$(x).classList.toggle('hide',x!==id)});$(id).scrollIntoView({behavior:'smooth',block:'start'})}
+function render(){var q=Q[i];$('drc-prog').style.width=((i)/Q.length*100+10)+'%';$('drc-title').textContent=q.title;$('drc-help').textContent=q.help||'';
+ var box=$('drc-opts');box.innerHTML='';q.opts.forEach(function(o){var b=document.createElement('button');b.type='button';b.className='opt';
+  var sel=q.multi?a.pain.indexOf(o[0])>=0:a[q.id]===o[0];if(sel)b.classList.add('sel');
+  b.innerHTML='<span class="em">'+o[1]+'</span><span></span>';b.lastChild.textContent=o[2];
+  b.onclick=function(){if(q.multi){var k=a.pain.indexOf(o[0]);if(k>=0)a.pain.splice(k,1);else if(a.pain.length<q.multi)a.pain.push(o[0]);}else a[q.id]=o[0];render();if(!q.multi)setTimeout(DRC.next,180)};box.appendChild(b)});
+ $('drc-next').disabled=q.multi?!a.pain.length:!a[q.id];$('drc-next').textContent=i===Q.length-1?'See my plan':'Next'}
+function li(arr){return '<ul>'+arr.map(function(t){var e=document.createElement('li');e.textContent=t;return e.outerHTML}).join('')+'</ul>'}
+function result(){$('drc-mail').classList.remove('hide');$('drc-rtitle').textContent='Your relief plan';var out='';a.pain.forEach(function(p){var f=FIX[p],free=f.free;if(!Array.isArray(free))free=(free[a.ins]||free.unsure).concat([f.extra]);
+  out+='<div class="fix"><span class="tag">Free fix</span><h3></h3>'+li(free)+(f.auto?'<p><b>Do it for me:</b> '+f.auto+'</p>':'')+'</div>';});
+ $('drc-fixes').innerHTML=out;var hs=$('drc-fixes').querySelectorAll('h3');a.pain.forEach(function(p,k){hs[k].textContent=FIX[p].t});
+ var who={t1:'type 1',t2:'type 2 on insulin',t2n:'type 2',parent:'caregiver'}[a.who]||'';
+ $('drc-rsub').textContent='Built for your answers ('+who+'). Start with the first fix. Small wins add up.';
+ $('drc-tags').value=['relief-check','who-'+a.who,'ins-'+a.ins].concat(a.pain.map(function(p){return 'pain-'+p})).join(',');
+ if(a.who==='t2n'||(a.pain.length===1&&a.pain[0]==='carbs')){$('drc-buy').parentNode.classList.add('hide')}else{$('drc-buy').parentNode.classList.remove('hide')}
+ show('drc-result')}
+window.DRC={start:function(){i=0;show('drc-q');render()},next:function(){if(i<Q.length-1){i++;render()}else result()},
+ back:function(){if(i>0){i--;render()}else show('drc-intro')},restart:function(){a={pain:[]};DRC.start()},
+ ask:function(f){$('drc-answers').value=JSON.stringify(a);return true},
+ skipToAsk:function(){show('drc-result');['drc-fixes'].forEach(function(x){$(x).innerHTML=''});$('drc-rtitle').textContent='Tell us what\'s going on';$('drc-rsub').textContent='Skip the quiz. Write it in your own words below.';$('drc-buy').parentNode.classList.add('hide');$('drc-mail').classList.add('hide');$('drc-ask').scrollIntoView({behavior:'smooth'})},
+ mail:function(f){try{localStorage.setItem('drc',JSON.stringify(a))}catch(e){}return true},_answers:function(){return a}};
+})();
+</script>
+</div>
