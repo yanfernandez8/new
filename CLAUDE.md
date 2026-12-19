@@ -11,15 +11,15 @@ This repo runs a one-person digital-products business on Shopify. Claude does th
 ## Products (files in `store-plan/`)
 | Product | Price | File | Status |
 |---|---|---|---|
-| 90-Day Side Hustle & Budget Planner | $12 | 90-Day-Side-Hustle-Budget-Planner.pdf | built, not listed |
-| Savings Challenge & Debt Payoff Pack | $7 | Savings-Challenge-Debt-Payoff-Pack.pdf | built, not listed |
-| The Money Reset Bundle | $15 (compare $19) | Money-Reset-Bundle.pdf | built, not listed |
+| 90-Day Side Hustle & Budget Planner | $12 | 90-Day-Side-Hustle-Budget-Planner.pdf | DRAFT in Shopify (gid://shopify/Product/15605596946590), photo added, no file attached |
+| Savings Challenge & Debt Payoff Pack | $7 | Savings-Challenge-Debt-Payoff-Pack.pdf | DRAFT in Shopify (gid://shopify/Product/15605597012126), photo added, no file attached |
+| The Money Reset Bundle | $15 (compare $19) | Money-Reset-Bundle.pdf | DRAFT in Shopify (gid://shopify/Product/15605597044894), photo added, no file attached |
 
 Listing copy: `store-plan/listings.md`. Mockups: `store-plan/images/`. Rebuild PDFs with `python3 store-plan/make_planner.py <out>` / `make_savings_pack.py <out>`.
 
 ## Blockers (update when cleared)
-- [ ] Shopify **Digital Products** app not installed — owner must click install. Nothing can be listed until then.
-- [ ] Shopify plan not picked — store can't take payments.
+- [ ] Shopify **Digital Products** app not installed — owner must click install. Products exist as drafts, but PDFs can't be delivered automatically until it's installed.
+- [ ] Shopify plan: owner says picked (2026-12-19) but API still shows trial — verify.
 
 ## Traffic plan
 Faceless only: Pinterest pins (main), faceless TikTok/Reels (screen recordings + AI voice), store blog posts for SEO. Scripts: `store-plan/faceless-video-scripts.md`.
