@@ -13,3 +13,4 @@
 - 2026-12-19 — 12-month business model (store-plan/business_model.py): median year-1 profit ~$3.8k (10th pct $73 / 90th $17.7k), 16 members by M12. Finding: $15/mo Partner is too cheap for the hours — price ~$29 and automate.
 - 2026-12-19 — Specced T1D Pro membership + 'smile' service standards + customer journey (from owner's workplace Pro program idea). Next: welcome email sequence + T1D Pro page drafts on owner yes.
 - 2026-12-19 — Wrote founder story drafts (About page, mission line, 5 hooks, 30-sec faceless script) from owner's background; added the 'young T1D figuring it out alone' segment. Needs owner OK before any of it is posted.
+- 2026-12-19 — Owner OK'd sharing his story. Wrote 5-email welcome sequence + monthly Savings Drop (store-plan/emails/), created UNPUBLISHED 'Our Story' page in Shopify. Next: owner reviews; set up emails in Shopify Email on yes.

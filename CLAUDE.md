@@ -15,6 +15,8 @@ This repo runs a one-person digital-products business on Shopify. Claude does th
 | Savings Challenge & Debt Payoff Pack | $7 | Savings-Challenge-Debt-Payoff-Pack.pdf | DRAFT in Shopify (gid://shopify/Product/15605597012126), photo added, no file attached |
 | The Money Reset Bundle | $15 (compare $19) | Money-Reset-Bundle.pdf | DRAFT in Shopify (gid://shopify/Product/15605597044894), photo added, no file attached |
 | **T1D Autopilot** (main bet) | $14 (compare $19) | t1d-autopilot/Code.gs (Google Sheet + Apps Script) | DRAFT in Shopify (gid://shopify/Product/15605633745054), photo added. Built + simulated (18/18 tests). Needs: owner's 5-min real Google install → template copy link + setup guide PDF |
+| Our Story page (founder story) | — | store-plan/founder-story.md | UNPUBLISHED page (gid://shopify/Page/167694925982). Owner OK'd sharing story 2026-12-19 |
+| Welcome email sequence (5 + monthly) | — | store-plan/emails/welcome-sequence.md | DRAFT text only. Not set up in Shopify Email yet; needs owner yes to turn on |
 | Diabetes Relief Check quiz page | free (lead magnet) | store-plan/quiz/diabetes-relief-check.html | UNPUBLISHED page (gid://shopify/Page/167679328414). Tags signups by pain; "own words" box → store inbox → Claude drafts replies, owner sends |
 
 Listing copy: `store-plan/listings.md`. Mockups: `store-plan/images/`. Rebuild PDFs with `python3 store-plan/make_planner.py <out>` / `make_savings_pack.py <out>`.
