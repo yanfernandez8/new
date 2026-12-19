@@ -125,3 +125,28 @@ Buy, resell, or place orders for Rx supplies (pharmacy/DME licenses). Change pre
 Why: the owner (T1D, job plan) paid $170/week in premiums for the "best" plan, not knowing his state's insulin cap ($25/30 days, Texas, state-regulated plans) already covered insulin. Many diabetics overpay on premiums out of fear.
 What: a Google Sheet comparing up to 3 plans. True yearly cost = premiums + insulin (state cap or plan copay) + CGM/needles through deductible and coinsurance + visits, capped at the out-of-pocket max. Highlights the cheapest plan. Every estimate is labeled. Not insurance advice. Checklist: state-regulated vs self-funded, endo in network, Dexcom and insulin on formulary.
 Use: free lead magnet + the core of the Savings Audit. Owner's case = first example.
+
+---
+
+# Spec: T1D Pro membership + customer experience (owner idea, 2026-12-19)
+Inspired by the owner's workplace Pro program: same prices for everyone, but Pros feel known, helped, and welcomed. Translate the *treatment*, not discounts.
+
+## Tiers
+- **T1D Pro (free, join via quiz):** free tools (Lite sheet, insurance calculator, savings guide); "Ask a T1D" personal answer within 48h; monthly Savings Drop email (price/program changes, deadlines); diaversary note.
+- **Autopilot ($14) / Savings Audit ($39, money-back):** one-time.
+- **Pro+ = Diabetes Partner (~$29/mo, raised from $15 per business model):** refill and prior-auth watch, price checks, insurance letters, open-enrollment plan review. Needs lawyer/state check first.
+
+## Service standards ("the smile")
+First win in 10 minutes. Reply within 24h, by name, plain words, no judgment. Day-7 "did it work?" follow-up. Never sell to someone it won't help. Celebrate wins (with permission) on a Savings Wall. Bring-a-buddy: a member gives a friend a free audit.
+
+## Journey
+Day 0 quiz plan + welcome email → Day 1 quick win → Day 3 founder story → Day 7 "did it work?" → Day 10 matching offer (only if it fits their tags) → monthly Savings Drop → diaversary.
+
+## Traffic loop
+Member questions → anonymized posts/pins/videos. Seasonal calendar (Dec refills, Jan insurance reset, Aug back-to-school/504, summer travel, Nov awareness month). Founder story as the anchor post.
+
+## Measures
+Quiz → join rate, Day-7 reply rate, "did it help" yes %, referrals per member, Pro → paid conversion.
+
+## Gates
+All emails/posts drafted by Claude, sent only after owner "yes". Community spaces (Facebook group/Discord) are created by the owner.

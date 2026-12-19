@@ -11,3 +11,4 @@
 - 2026-12-19 — Owner wants a 'diabetes partner' (auto-order, better prices). Specced Savings Audit ($39, money-back) → Diabetes Partner ($15/mo). Can't resell or place Rx orders; we set up and monitor auto-refills and price-check. Next: owner OK to build the audit intake + listing.
 - 2026-12-19 — Owner audit: MyInsulinRx (~$15/mo), store-brand 4mm 32G needles vs BD Nano, and the big one: $170/wk job-plan premium while Texas caps insulin at $25. Built the Diabetes Insurance Cost Calculator (tested). Next: owner asks HR for plan options; we compare.
 - 2026-12-19 — 12-month business model (store-plan/business_model.py): median year-1 profit ~$3.8k (10th pct $73 / 90th $17.7k), 16 members by M12. Finding: $15/mo Partner is too cheap for the hours — price ~$29 and automate.
+- 2026-12-19 — Specced T1D Pro membership + 'smile' service standards + customer journey (from owner's workplace Pro program idea). Next: welcome email sequence + T1D Pro page drafts on owner yes.
