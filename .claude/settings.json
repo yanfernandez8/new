@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "ask": [
+      "mcp__Shopify__graphql_mutation",
+      "mcp__Shopify__create-digital-product",
+      "mcp__Shopify__publish-digital-product",
+      "mcp__Shopify__theme_publish",
+      "mcp__Shopify__theme_commit",
+      "mcp__Shopify__upload_file",
+      "mcp__Gmail__send_message",
+      "mcp__Gmail__reply",
+      "mcp__Gmail__forward",
+      "mcp__vidIQ__vidiq_social_post_publish",
+      "mcp__vidIQ__vidiq_generate_video",
+      "mcp__vidIQ__vidiq_voiceover_generate",
+      "mcp__PayPal__send_invoice",
+      "Bash(git push *)"
+    ]
+  }
+}
