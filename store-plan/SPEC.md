@@ -118,3 +118,10 @@ Buy, resell, or place orders for Rx supplies (pharmacy/DME licenses). Change pre
 
 ## Success measures
 - 5 paid audits; at least 3 find savings > $39; at least 2 say they'd pay monthly.
+
+---
+
+# Spec: Diabetes Insurance Cost Calculator (free tool, 2026-12-19)
+Why: the owner (T1D, job plan) paid $170/week in premiums for the "best" plan, not knowing his state's insulin cap ($25/30 days, Texas, state-regulated plans) already covered insulin. Many diabetics overpay on premiums out of fear.
+What: a Google Sheet comparing up to 3 plans. True yearly cost = premiums + insulin (state cap or plan copay) + CGM/needles through deductible and coinsurance + visits, capped at the out-of-pocket max. Highlights the cheapest plan. Every estimate is labeled. Not insurance advice. Checklist: state-regulated vs self-funded, endo in network, Dexcom and insulin on formulary.
+Use: free lead magnet + the core of the Savings Audit. Owner's case = first example.
