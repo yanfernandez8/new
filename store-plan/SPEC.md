@@ -25,3 +25,66 @@ First $100 in sales within 90 days, from a $10 start, with zero time on camera a
 
 ## Gates
 Every external write needs owner "yes" in chat (see CLAUDE.md Rules). Enforced in `.claude/settings.json` as "ask" permissions.
+
+---
+
+# Spec: T1D Autopilot — v1 (approved by owner 2026-12-19)
+
+## The problem
+Diabetes care is ~95% admin that falls on the patient: remembering insulin, reordering sensors/pods/insulin before running out, fighting insurance, finding the $35 insulin programs, keeping up with check-ups. Devices (pumps, CGMs) automate the *medical* part. Nobody automates the *admin* part for the patient. The owner is a T1D and has these exact problems (forgets doses, hates carb counting, can't find pricing info).
+
+## The product
+**T1D Autopilot** — a Google Sheet the buyer copies once. After a 5-minute setup it runs inside *their own* free Google account and sends phone notifications (Google Calendar) + emails. No app to install, no monthly fee, no health data ever leaves their account (a selling point).
+
+## Who it's for (segments)
+| Segment | Their pain | What Autopilot does for them |
+|---|---|---|
+| **Newly diagnosed (adult T1D/LADA, or type 2 just started on insulin)** | Overwhelmed; doesn't know what supplies to order, how insurance works, what check-ups are normal | "First 90 Days" setup: supply starter checklist, auto care calendar (endo visits, yearly eye/foot/dental reminders per ADA general guidance), questions-for-my-doctor log, savings finder on day 1 |
+| **Long-time T1D (owner's segment)** | Burnout, forgetting doses, running out of sensors on a Friday night, insurance denials | Dose reminders, supply run-out alerts 10/7/3 days out, insurance letter templates, travel packing calculator |
+| **Parents / caregivers of T1D kids** | Tracking supplies at home + school nurse, 504 dates, expiring glucagon | Alerts go to multiple emails (both parents, sitter); tracks supplies by location (home/school/bag) + expiration dates |
+| **Type 2 on insulin (biggest market)** | Cost, refills, remembering | Savings finder, refill alerts, dose reminders |
+
+## Modules (v1)
+1. **Supply Autopilot** — enter item, amount on hand, how fast you use it, refill source. Calculates run-out date; emails + calendar alerts 10/7/3 days before. Also tracks expiration dates (insulin, glucagon, strips).
+2. **Routine Reminders** — the buyer types their own times (insulin, sensor/site change days). Creates recurring Google Calendar events with phone pop-ups. We never suggest doses or times.
+3. **Insulin & Supply Savings Finder** — answers 3 questions (insurance type, insulin brand, state) → shows matching manufacturer $35 programs, Medicare cap, state caps, GetInsulin.org. Dated "last checked" + "verify" note.
+4. **Insurance Toolkit** — fill-in letters auto-filled from the profile tab: refill-too-soon override request, prior authorization request to the doctor's office, appeal of a denial, formulary exception request.
+5. **Care Calendar** — recurring check-up reminders (buyer sets the interval).
+6. **Travel Mode** — enter trip length → packing list with counts calculated from their usage rate.
+7. **Emergency Card** — printable wallet card with their emergency contacts and "I have type 1 diabetes" info. No dosing.
+
+## Guardrails (non-negotiable)
+- No dosing, carb ratios, correction math, or glucose interpretation. Ever. (That's an FDA-regulated medical device.)
+- Disclaimer in sheet + listing: "Organization tool, not medical advice. Follow your care team."
+- Pricing info is dated and says to verify.
+- No CGM/health data integration in v1. Data stays in the buyer's Google account.
+
+## Pricing (assumptions, not promises)
+- **Free:** Insulin Savings Finder (lead magnet → email list).
+- **$19 one-time** (launch price $14): full Autopilot sheet + setup guide PDF.
+- **Later, only if 50+ sales:** $4.99/mo hosted app with SMS — paid for with earned money.
+- Math: 2% of visitors buy (typical digital range 1–3%) → 1,000 visitors ≈ 20 sales ≈ $280–380. Traffic is the variable.
+
+## Reach plan (faceless)
+- **TikTok/Reels:** "Things I automated as a type 1 diabetic" screen-recording series; AI voice or text-only. Owner's real story = the hook.
+- **Pinterest:** targets parents of T1D kids (heavy Pinterest users) — "T1D school supply checklist", "never run out of Dexcom sensors".
+- **Store blog / SEO:** "How to get insulin for $35 in 2027", "When to reorder Dexcom/Omnipod supplies", "Newly diagnosed type 1 checklist".
+- **Communities:** T1D Reddit + Facebook parent groups — owner participates honestly as a T1D and shares the *free* finder only; follow each group's self-promo rules.
+- **Email:** free finder → 3-email welcome sequence → Autopilot offer.
+- **Later:** 30% affiliate for T1D creators; November = Diabetes Awareness Month push.
+
+## Build plan
+1. Build sheet + Apps Script in repo (`t1d-autopilot/`): tabs Setup, Supplies, Reminders, Care Calendar, Savings, Letters, Travel, Emergency Card; menu "T1D Autopilot → Turn on alerts".
+2. Owner installs it in their own Google account and uses it 7 days (dogfood).
+3. Fix issues → setup guide PDF (screenshots, explains Google's "unverified app" warning) → mockups → Shopify draft at $19.
+4. Free Savings Finder page/PDF for the email list.
+5. Owner says "publish" → live.
+
+## Success measures
+- Dogfood: 7 days, zero missed alerts, owner says it actually helped.
+- Day 30 after launch: 100 free finder signups, 5 paid sales, refund rate < 10%.
+
+## Known risks
+- Google shows an "unverified app" warning when the buyer turns on the script → setup guide must walk them through it calmly; some buyers will drop off here.
+- Savings programs change → re-check monthly (add to `/sales-check`).
+- Health topic → stricter ad rules on Meta/TikTok for paid ads (organic first anyway).
