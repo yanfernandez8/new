@@ -150,3 +150,8 @@ Quiz → join rate, Day-7 reply rate, "did it help" yes %, referrals per member,
 
 ## Gates
 All emails/posts drafted by Claude, sent only after owner "yes". Community spaces (Facebook group/Discord) are created by the owner.
+
+---
+
+# Spec: "First Adult Year with T1D" guide (free PDF lead magnet, 2026-12-19, owner yes)
+For: young T1Ds (~16–26) handling it alone (the owner's story). Plain words, big-brother tone. Sections: insurance at 26 + job vs marketplace + state cap; insurance words in plain English; a supply system that doesn't run out; paying less (maker $35 programs, GetInsulin.org, store-brand needles, HSA/FSA, year-end timing); moving to an adult endo; your rights at work and school + a paper trail; emergency basics; budgeting for diabetes; your people. Ends with a checklist and the Relief Check CTA. No medical advice. File: store-plan/make_first_year_guide.py → First-Adult-Year-with-T1D.pdf.
