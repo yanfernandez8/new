@@ -1,0 +1,341 @@
+<div id="hb">
+<style>
+#hb{--b:#2A7DE1;--ink:#1D2B36;--sun:#FF8A5B;--soft:#F4F8FD;--line:#E3EAF2;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);max-width:560px;margin:0 auto;line-height:1.45;-webkit-font-smoothing:antialiased}
+#hb *{box-sizing:border-box}
+#hb .hide{display:none!important}
+#hb .top{display:flex;justify-content:space-between;align-items:center;padding:10px 4px}
+#hb .brand{font-weight:800;font-size:.95rem;letter-spacing:.02em}
+#hb .brand span{color:var(--b)}
+#hb .lang{display:flex;border:2px solid var(--line);border-radius:99px;overflow:hidden}
+#hb .lang button{border:0;background:#fff;padding:6px 12px;font-weight:700;font-size:.8rem;cursor:pointer;color:#6b7b88}
+#hb .lang button.on{background:var(--ink);color:#fff}
+#hb .card{border-radius:24px;padding:28px 24px;margin:10px 0}
+#hb .story{background:linear-gradient(160deg,#1D2B36 0%,#24476e 60%,#2A7DE1 100%);color:#fff;min-height:420px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+#hb .story:after{content:"";position:absolute;right:-60px;bottom:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,var(--sun) 0%,rgba(255,138,91,0) 70%);opacity:.55}
+#hb .kick{font-size:.75rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;opacity:.75}
+#hb .sbig{font-size:1.65rem;font-weight:800;line-height:1.25;margin:18px 0 0;flex:1;position:relative;z-index:1;animation:hbIn .45s ease}
+#hb .semo{font-size:2.6rem;margin-top:14px;position:relative;z-index:1}
+@keyframes hbIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+#hb .dots{display:flex;gap:6px;margin:18px 0 14px;position:relative;z-index:1}
+#hb .dots i{height:6px;flex:1;border-radius:9px;background:rgba(255,255,255,.25)}
+#hb .dots i.on{background:#fff}
+#hb .row{display:flex;gap:10px;position:relative;z-index:1}
+#hb .btn{display:block;width:100%;border:0;border-radius:16px;padding:16px 18px;font-size:1.05rem;font-weight:800;cursor:pointer;text-align:center;text-decoration:none;transition:transform .08s}
+#hb .btn:active{transform:scale(.98)}
+#hb .btn.main{background:var(--sun);color:#fff;box-shadow:0 6px 18px rgba(255,138,91,.35)}
+#hb .btn.blue{background:var(--b);color:#fff}
+#hb .btn.ghost{background:rgba(255,255,255,.14);color:#fff}
+#hb .btn.line{background:#fff;color:var(--ink);border:2px solid var(--line)}
+#hb .btn.done{background:#E6F6EC;color:#1E7A43}
+#hb .btn[disabled]{opacity:.4;cursor:default}
+#hb .skip{background:none;border:0;color:rgba(255,255,255,.7);font-size:.85rem;margin-top:10px;cursor:pointer;position:relative;z-index:1;text-decoration:underline}
+#hb .q{background:var(--soft)}
+#hb .bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin-bottom:18px}
+#hb .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--b),var(--sun));transition:width .3s}
+#hb h2{font-size:1.45rem;line-height:1.25;margin:0 0 6px}
+#hb .help{color:#5b6b78;margin:0 0 16px;font-size:.95rem}
+#hb .opts{display:grid;gap:10px}
+#hb .opts.grid{grid-template-columns:repeat(3,1fr)}
+#hb .opt{display:flex;align-items:center;gap:12px;background:#fff;border:2px solid var(--line);border-radius:16px;padding:14px 16px;font-size:1rem;font-weight:600;cursor:pointer;text-align:left;color:var(--ink)}
+#hb .opts.grid .opt{justify-content:center;padding:14px 6px}
+#hb .opt .em{font-size:1.4rem}
+#hb .opt.sel{border-color:var(--b);background:#EAF3FE;box-shadow:0 0 0 3px rgba(42,125,225,.15)}
+#hb .nav{display:flex;gap:10px;margin-top:16px}
+#hb .nav .btn{flex:1}
+#hb .res-head{background:linear-gradient(160deg,#FFF3EC,#EAF3FE);text-align:center}
+#hb .res-head h2{font-size:1.6rem}
+#hb .meter{display:flex;align-items:center;gap:10px;margin-top:14px;font-weight:700;font-size:.9rem;justify-content:center}
+#hb .meter .bar{flex:0 0 160px;margin:0}
+#hb .task{background:#fff;border:2px solid var(--line);border-radius:20px;padding:20px;margin:12px 0;transition:border-color .2s}
+#hb .task.ok{border-color:#9AD9B1}
+#hb .task h3{margin:0 0 4px;font-size:1.1rem;display:flex;gap:10px;align-items:center}
+#hb .task p{margin:0 0 14px;color:#4c5c69;font-size:.95rem}
+#hb .task .tiny{font-size:.8rem;color:#7a8a96;margin:10px 0 0}
+#hb .links a{display:block;padding:12px 14px;border:2px solid var(--line);border-radius:14px;margin:8px 0;color:var(--ink);font-weight:700;text-decoration:none}
+#hb .links a span{display:block;font-weight:400;font-size:.85rem;color:#6b7b88}
+#hb .forme{background:var(--ink);color:#fff}
+#hb .forme p{color:#c9d6e2}
+#hb input,#hb textarea{width:100%;padding:14px;border:2px solid var(--line);border-radius:14px;font-size:1rem;margin:6px 0;font-family:inherit}
+#hb .note{font-size:.75rem;color:#7a8a96;text-align:center;margin:18px 8px 30px}
+#hb .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:99px;font-weight:700;font-size:.9rem;opacity:0;transition:opacity .2s;pointer-events:none;z-index:99}
+#hb .toast.on{opacity:1}
+</style>
+
+<div class="top"><div class="brand">T1D <span>Home Base</span></div>
+ <div class="lang" role="group" aria-label="Language"><button type="button" data-l="en">EN</button><button type="button" data-l="es">ES</button></div></div>
+
+<!-- STORY -->
+<section id="hb-story" class="card story" aria-live="polite">
+ <div class="kick" data-t="storyKick"></div>
+ <div class="semo" id="hb-semo"></div>
+ <div class="sbig" id="hb-stext"></div>
+ <div class="dots" id="hb-dots"></div>
+ <div class="row"><button type="button" class="btn ghost" id="hb-sback" style="flex:0 0 64px" aria-label="Back">←</button><button type="button" class="btn main" id="hb-snext"></button></div>
+ <button type="button" class="skip" id="hb-sskip" data-t="skipStory"></button>
+</section>
+
+<!-- QUESTIONS -->
+<section id="hb-q" class="card q hide">
+ <div class="bar"><i id="hb-prog"></i></div>
+ <h2 id="hb-qt"></h2><p class="help" id="hb-qh"></p>
+ <div class="opts" id="hb-opts"></div>
+ <div class="nav"><button type="button" class="btn line" id="hb-back" style="flex:0 0 80px">←</button><button type="button" class="btn blue" id="hb-next"></button></div>
+</section>
+
+<!-- RESULTS -->
+<section id="hb-res" class="hide">
+ <div class="card res-head"><div style="font-size:2.4rem">🏠</div><h2 data-t="resT"></h2><p class="help" style="margin:0" data-t="resS"></p>
+  <div class="meter"><div class="bar"><i id="hb-done-bar"></i></div><span id="hb-done-txt"></span></div></div>
+ <div id="hb-tasks"></div>
+
+ <div class="task forme" id="hb-forme">
+  <h3>🤝 <span data-t="formeT"></span></h3><p data-t="formeP"></p>
+  <form method="post" action="/contact#hb-forme" accept-charset="UTF-8" id="hb-askf">
+   <input type="hidden" name="form_type" value="contact"><input type="hidden" name="utf8" value="✓">
+   <input type="hidden" name="contact[Home Base answers]" id="hb-ans" value="">
+   <input type="text" name="contact[name]" data-ph="phName" autocomplete="given-name">
+   <input type="email" name="contact[email]" data-ph="phEmail" required autocomplete="email">
+   <textarea name="contact[body]" rows="3" data-ph="phNote"></textarea>
+   <button type="submit" class="btn main" data-t="formeBtn"></button>
+  </form>
+  <p class="tiny" style="color:#9fb2c3" data-t="formeTiny"></p>
+ </div>
+
+ <div class="task">
+  <h3>💌 <span data-t="mailT"></span></h3><p data-t="mailP"></p>
+  <form method="post" action="/contact#hb-mailf" accept-charset="UTF-8" id="hb-mailf">
+   <input type="hidden" name="form_type" value="customer"><input type="hidden" name="utf8" value="✓">
+   <input type="hidden" name="contact[tags]" id="hb-tags" value="home-base">
+   <input type="email" name="contact[email]" data-ph="phEmail" required autocomplete="email">
+   <button type="submit" class="btn line" data-t="mailBtn"></button>
+  </form>
+ </div>
+ <button type="button" class="btn line" id="hb-restart" data-t="restart"></button>
+</section>
+
+<section id="hb-thanks" class="card res-head hide"><div style="font-size:2.4rem">💙</div><h2 data-t="thxT"></h2><p class="help" data-t="thxP"></p></section>
+
+<p class="note" data-t="legal"></p>
+<div class="toast" id="hb-toast" role="status"></div>
+
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+var GUIDE_URL=''; // set to the hosted PDF link to show a "save the full guide" button
+var YEAR=new Date().getFullYear();
+
+var T={
+en:{storyKick:'Why this exists',skipStory:'Skip my story, help me now',next:'Next',start:'Help me now',
+ story:[['🇩🇴','I was born in the Dominican Republic. At 7, we moved to New York.'],
+  ['🏚️','We were homeless more than once. I grew up in shelters.'],
+  ['🎒','I moved school to school, New York to Massachusetts. Staying alive was the job.'],
+  ['🏥','At 16, I woke up from a coma. That\'s how I found out I have type 1 diabetes.'],
+  ['💸','Nobody explained the money side. I paid $170 a week for a plan I didn\'t need. My state already capped my insulin.'],
+  ['🏠','I didn\'t let it stop me. So I built the help I never had. Tap 4 answers. We do the rest.']],
+ q:{cov:['How are you covered right now?','Tap one. No wrong answers.'],age:['How old are you?',''],y26:['What year do you turn 26?','We\'ll remind you before your parent\'s plan ends.'],
+  pain:['What\'s hardest right now?','Pick up to 3.'],brand:['Who makes your insulin?','Check the pen or box. Not sure is fine.']},
+ cov:{parent:'On a parent\'s plan',job:'My job\'s plan',market:'I buy my own (Marketplace)',medicaid:'Medicaid',medicare:'Medicare',none:'No insurance right now',unsure:'Not sure'},
+ age:{u18:'Under 18',a1825:'18–25',a26:'26 or older'},
+ pain:{supplies:'Running out of supplies',cost:'Paying too much',insurance:'Insurance denials & confusion',paperwork:'Prior auths & paperwork',work:'Work or school',alone:'Feeling alone in this',new:'Just diagnosed, overwhelmed'},
+ brand:{lilly:'Lilly (Humalog, Lyumjev, Basaglar…)',novo:'Novo (NovoLog, Fiasp, Tresiba…)',sanofi:'Sanofi (Lantus, Toujeo, Admelog…)',unsure:'Not sure'},
+ seePlan:'Show my plan',resT:'Your plan is ready.',resS:'We did the work. Each step is one tap.',done:'done',
+ copy:'Copy it',copied:'Copied! Paste it in a text or email.',added:'Added ✓',open:'Open it',
+ tRem:['Reminders on your phone','We made your reminders. One tap adds them to your calendar so you never have to remember.','Add to my phone'],
+ rem:{sup:['T1D: count unopened supplies','Count ONLY unopened (not the one you\'re using). If days left is less than delivery days + 7, reorder today.'],
+  pa:['T1D: check prior authorizations','Call your pharmacy or plan: when do my prior authorizations expire? Renew a month early.'],
+  ded:['T1D: deductible resets Jan 1','If you hit your deductible or out-of-pocket max this year, ask your pharmacy if you can refill before Jan 1.'],
+  oe:['T1D: open enrollment check','Compare plans by TOTAL yearly cost (premiums + supplies + visits), not by the fanciest name. Ask if your state insulin cap applies.'],
+  mk:['T1D: Marketplace sign-up opens Nov 1','Check HealthCare.gov or your state marketplace. Your income may lower the price.'],
+  t26:['T1D: you turn 26 this year','Find the exact date your parent\'s plan ends. Start comparing new plans 60 days before so there\'s no gap.']},
+ remList:'Includes: ',
+ tIns:['Cheaper insulin finder','Most insulin makers have programs that can cap insulin around $35 a month, insured or not. This free finder shows which ones fit you.','Find my program'],
+ insTiny:'Cash programs may not count toward your deductible. Medicare already caps insulin at $35/month.',
+ tHR:['Message to HR (already written)','Job plans aren\'t all the same. This asks the 4 questions that can save you the most.','Copy message'],
+ hr:'Hi, I have type 1 diabetes and I\'m reviewing my health coverage. Could you tell me:\n1) Is our plan fully insured or self-funded?\n2) Does our state\'s insulin copay cap apply to our plan?\n3) What plan options do we have, and what is the yearly premium for each?\n4) When is open enrollment?\nThank you!',
+ t26c:['Turning 26 plan','You can stay on a parent\'s plan until 26. Losing it opens a 60-day window to get new coverage. Your reminder is in the calendar step above.','Open HealthCare.gov'],
+ tMk:['Find coverage','Losing coverage opens a 60-day window to sign up. Your income may lower the price, and some people qualify for Medicaid.','Open HealthCare.gov'],
+ tPh:['Pharmacy call (already written)','Read this to your pharmacy, or paste it in their app chat. It sets up 90-day fills and auto-refill.','Copy script'],
+ ph:'Hi, I\'m calling about my diabetes prescriptions. Can you please:\n1) Switch my insulin and supplies to a 90-day fill, if my plan allows it\n2) Turn on auto-refill\n3) Text me when they\'re ready\n4) Tell me when my prior authorizations expire\nThank you!',
+ tDen:['Denial or delay script','Say this when you call your plan. Write down the date, the name and the reference number.','Copy script'],
+ den:'Hi, I\'m calling about a denied or delayed claim for my diabetes supplies.\n1) Can you send me the denial in writing, with the policy you used?\n2) Can I get a reference number for this call?\n3) What does my doctor\'s office need to send to fix it: a prior authorization or an appeal?\nThank you.',
+ tWork:['Work or school request (already written)','Diabetes is covered by the ADA at most jobs. This asks for the basics in writing. In school, ask for a 504 plan or disability services.','Copy email'],
+ work:'Hi, I have type 1 diabetes. To manage it at work, I\'m requesting these reasonable accommodations under the ADA:\n- Short breaks to check my blood sugar and eat when needed\n- Keeping my supplies and snacks with me\n- Time off for medical appointments\nI\'m happy to talk about what works best for the team. Thank you.',
+ tCom:['You\'re not alone','Free communities run by people who live with T1D.',''],
+ com:[['Beyond Type 1','beyondtype1.org','Stories, guides, and people who get it'],['College Diabetes Network','collegediabetesnetwork.org','For students and new grads'],['Breakthrough T1D','breakthrought1d.org','Resources for every age']],
+ tNew:['Your first 30 days','The non-medical stuff nobody tells you. One at a time.',''],
+ newL:['Ask your care team about a diabetes educator (CDCES). It\'s their whole job to teach you.','Set up the Medical ID on your phone\'s lock screen.','Put a card in your wallet: type 1 diabetes, insulin, emergency contact.','Ask your pharmacy if there\'s a savings program for each item.'],
+ tGuide:['The full guide','Everything in one place, if you like to read.','Save the guide'],
+ formeT:'Want us to handle it?',formeP:'Tell us what\'s going on. A real person who lives with type 1 writes back with your next steps, finds your programs, and drafts your letters.',
+ phName:'First name',phEmail:'you@email.com',phNote:'What\'s going on? (optional)',formeBtn:'Do it for me',formeTiny:'We never sell your info. Not medical advice.',
+ mailT:'Monthly savings drop',mailP:'One short email a month: new programs, price changes, and a reminder to check your supplies.',mailBtn:'Send it to me',
+ restart:'Start over',thxT:'Got it. You\'re home.',thxP:'A real person will write back soon. Check your email (and spam, just in case).',
+ legal:'Not medical, legal or insurance advice. We help with money, paperwork and organizing. For anything about your health, talk to your care team.'},
+es:{storyKick:'Por qué existe esto',skipStory:'Saltar mi historia, ayúdame ya',next:'Siguiente',start:'Ayúdame ya',
+ story:[['🇩🇴','Nací en la República Dominicana. A los 7 años nos mudamos a Nueva York.'],
+  ['🏚️','Estuvimos sin hogar más de una vez. Crecí en refugios.'],
+  ['🎒','Cambié de escuela una y otra vez, de Nueva York a Massachusetts. Sobrevivir era el trabajo.'],
+  ['🏥','A los 16 desperté de un coma. Así supe que tengo diabetes tipo 1.'],
+  ['💸','Nadie me explicó la parte del dinero. Pagaba $170 a la semana por un plan que no necesitaba. Mi estado ya ponía un límite al precio de mi insulina.'],
+  ['🏠','No dejé que eso me detuviera. Así que creé la ayuda que nunca tuve. Toca 4 respuestas. Nosotros hacemos el resto.']],
+ q:{cov:['¿Cómo tienes seguro ahora?','Toca una. No hay respuestas malas.'],age:['¿Cuántos años tienes?',''],y26:['¿En qué año cumples 26?','Te avisamos antes de que termine el plan de tus padres.'],
+  pain:['¿Qué es lo más difícil ahora?','Escoge hasta 3.'],brand:['¿Quién fabrica tu insulina?','Mira la pluma o la caja. Si no sabes, está bien.']},
+ cov:{parent:'En el plan de mis padres',job:'El plan de mi trabajo',market:'Lo compro yo (Marketplace)',medicaid:'Medicaid',medicare:'Medicare',none:'Sin seguro ahora',unsure:'No sé'},
+ age:{u18:'Menos de 18',a1825:'18–25',a26:'26 o más'},
+ pain:{supplies:'Me quedo sin suministros',cost:'Pago demasiado',insurance:'Negaciones y confusión del seguro',paperwork:'Autorizaciones y papeleo',work:'Trabajo o escuela',alone:'Me siento solo/a en esto',new:'Recién diagnosticado/a, abrumado/a'},
+ brand:{lilly:'Lilly (Humalog, Lyumjev, Basaglar…)',novo:'Novo (NovoLog, Fiasp, Tresiba…)',sanofi:'Sanofi (Lantus, Toujeo, Admelog…)',unsure:'No sé'},
+ seePlan:'Ver mi plan',resT:'Tu plan está listo.',resS:'Nosotros hicimos el trabajo. Cada paso es un toque.',done:'listo',
+ copy:'Copiar',copied:'¡Copiado! Pégalo en un texto o email.',added:'Agregado ✓',open:'Abrir',
+ tRem:['Recordatorios en tu teléfono','Hicimos tus recordatorios. Un toque y quedan en tu calendario, para que no tengas que acordarte.','Agregar a mi teléfono'],
+ rem:{sup:['T1D: cuenta tus suministros sin abrir','Cuenta SOLO lo que no has abierto (no el que estás usando). Si te quedan menos días que el envío + 7, pide hoy.'],
+  pa:['T1D: revisa tus autorizaciones','Llama a la farmacia o al seguro: ¿cuándo vencen mis autorizaciones previas? Renuévalas un mes antes.'],
+  ded:['T1D: el deducible se reinicia el 1 de enero','Si ya llegaste a tu deducible o máximo de bolsillo este año, pregunta en la farmacia si puedes surtir antes del 1 de enero.'],
+  oe:['T1D: revisa la inscripción abierta','Compara planes por el costo TOTAL del año (primas + suministros + citas), no por el nombre. Pregunta si aplica el límite de insulina de tu estado.'],
+  mk:['T1D: el Marketplace abre el 1 de noviembre','Revisa CuidadoDeSalud.gov o el mercado de tu estado. Tu ingreso puede bajar el precio.'],
+  t26:['T1D: este año cumples 26','Averigua la fecha exacta en que termina el plan de tus padres. Compara planes nuevos 60 días antes para no quedarte sin seguro.']},
+ remList:'Incluye: ',
+ tIns:['Buscador de insulina más barata','Casi todos los fabricantes tienen programas que pueden dejar la insulina en unos $35 al mes, con o sin seguro. Este buscador gratis te dice cuáles te sirven.','Buscar mi programa'],
+ insTiny:'Los programas en efectivo puede que no cuenten para tu deducible. Medicare ya limita la insulina a $35 al mes.',
+ tHR:['Mensaje para Recursos Humanos (ya escrito)','No todos los planes del trabajo son iguales. Esto hace las 4 preguntas que más te pueden ahorrar.','Copiar mensaje'],
+ hr:'Hola, tengo diabetes tipo 1 y estoy revisando mi seguro médico. ¿Me pueden decir:\n1) ¿Nuestro plan es totalmente asegurado (fully insured) o autofinanciado (self-funded)?\n2) ¿Aplica a nuestro plan el límite de copago de insulina de nuestro estado?\n3) ¿Qué opciones de plan tenemos y cuál es la prima anual de cada una?\n4) ¿Cuándo es la inscripción abierta?\n¡Gracias!',
+ t26c:['Plan para cuando cumplas 26','Puedes quedarte en el plan de tus padres hasta los 26. Al perderlo tienes 60 días para conseguir seguro nuevo. Tu recordatorio está en el paso del calendario.','Abrir CuidadoDeSalud.gov'],
+ tMk:['Encuentra seguro','Perder tu seguro te abre 60 días para inscribirte. Tu ingreso puede bajar el precio, y algunas personas califican para Medicaid.','Abrir CuidadoDeSalud.gov'],
+ tPh:['Llamada a la farmacia (ya escrita)','Léele esto a tu farmacia o pégalo en el chat de su app. Activa surtidos de 90 días y resurtido automático.','Copiar guion'],
+ ph:'Hola, llamo por mis recetas de diabetes. ¿Me pueden ayudar a:\n1) Cambiar mi insulina y suministros a surtido de 90 días, si mi plan lo permite\n2) Activar el resurtido automático\n3) Mandarme un texto cuando estén listos\n4) Decirme cuándo vencen mis autorizaciones previas\n¡Gracias!',
+ tDen:['Guion para negaciones o retrasos','Dilo cuando llames a tu seguro. Anota la fecha, el nombre y el número de referencia.','Copiar guion'],
+ den:'Hola, llamo por un reclamo negado o retrasado de mis suministros de diabetes.\n1) ¿Me pueden enviar la negación por escrito, con la póliza que usaron?\n2) ¿Me dan un número de referencia de esta llamada?\n3) ¿Qué tiene que enviar la oficina de mi doctor para arreglarlo: una autorización previa o una apelación?\nGracias.',
+ tWork:['Pedido para trabajo o escuela (ya escrito)','En la mayoría de los trabajos la diabetes está protegida por la ADA. Esto pide lo básico por escrito. En la escuela, pide un plan 504 o servicios de discapacidad.','Copiar email'],
+ work:'Hola, tengo diabetes tipo 1. Para manejarla en el trabajo, solicito estas adaptaciones razonables bajo la ADA:\n- Pausas cortas para revisar mi azúcar y comer cuando lo necesite\n- Tener mis suministros y meriendas conmigo\n- Tiempo libre para citas médicas\nCon gusto hablamos de lo que funcione mejor para el equipo. Gracias.',
+ tCom:['No estás solo/a','Comunidades gratis, hechas por gente que vive con diabetes tipo 1.',''],
+ com:[['Beyond Type 1 (en español)','es.beyondtype1.org','Historias, guías y gente que te entiende'],['College Diabetes Network','collegediabetesnetwork.org','Para estudiantes y recién graduados'],['Breakthrough T1D','breakthrought1d.org','Recursos para todas las edades']],
+ tNew:['Tus primeros 30 días','Lo que no es médico y nadie te dice. Uno a la vez.',''],
+ newL:['Pregunta a tu equipo médico por un educador en diabetes (CDCES). Su trabajo es enseñarte.','Activa la Ficha Médica en la pantalla de bloqueo de tu teléfono.','Lleva una tarjeta en la cartera: diabetes tipo 1, insulina, contacto de emergencia.','Pregunta en tu farmacia si hay un programa de ahorro para cada cosa.'],
+ tGuide:['La guía completa','Todo en un solo lugar, si te gusta leer.','Guardar la guía'],
+ formeT:'¿Quieres que lo hagamos por ti?',formeP:'Cuéntanos qué pasa. Una persona real que vive con diabetes tipo 1 te responde con tus próximos pasos, busca tus programas y escribe tus cartas.',
+ phName:'Nombre',phEmail:'tu@email.com',phNote:'¿Qué está pasando? (opcional)',formeBtn:'Hazlo por mí',formeTiny:'Nunca vendemos tu información. No es consejo médico.',
+ mailT:'Ahorros del mes',mailP:'Un email corto al mes: programas nuevos, cambios de precio y un recordatorio para revisar tus suministros.',mailBtn:'Mándamelo',
+ restart:'Empezar de nuevo',thxT:'Listo. Estás en casa.',thxP:'Una persona real te escribe pronto. Revisa tu email (y el spam, por si acaso).',
+ legal:'No es consejo médico, legal ni de seguros. Ayudamos con el dinero, el papeleo y la organización. Para todo lo de tu salud, habla con tu equipo médico.'}
+};
+
+var L=(navigator.language||'en').toLowerCase().indexOf('es')===0?'es':'en';
+try{var sl=localStorage.getItem('hb-lang');if(sl)L=sl}catch(e){}
+var a={pain:[]},si=0,qi=0,done={};
+function t(k){return T[L][k]}
+
+function flow(){var f=['cov','age'];if(a.cov==='parent'&&a.age&&a.age!=='a26')f.push('y26');f.push('pain','brand');return f}
+function opts(id){
+ if(id==='y26'){var o=[];for(var y=YEAR;y<YEAR+12;y++)o.push([String(y),'',String(y)]);return o}
+ var em={cov:{parent:'👨‍👩‍👧',job:'💼',market:'🛒',medicaid:'🏛️',medicare:'🧓',none:'🚫',unsure:'🤷'},age:{u18:'🧒',a1825:'🧑',a26:'🧑‍💼'},
+  pain:{supplies:'📦',cost:'💸',insurance:'📄',paperwork:'🗂️',work:'🏫',alone:'🫂',new:'🌱'},brand:{lilly:'🔵',novo:'🟢',sanofi:'🟣',unsure:'❔'}}[id];
+ var lab=t(id);return Object.keys(lab).map(function(k){return [k,em[k],lab[k]]})}
+
+function applyLang(){
+ document.querySelectorAll('#hb [data-t]').forEach(function(e){e.textContent=t(e.getAttribute('data-t'))});
+ document.querySelectorAll('#hb [data-ph]').forEach(function(e){e.placeholder=t(e.getAttribute('data-ph'))});
+ document.querySelectorAll('#hb .lang button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-l')===L)});
+ renderStory();if(!$('hb-q').classList.contains('hide'))renderQ();if(!$('hb-res').classList.contains('hide'))renderRes();
+}
+document.querySelectorAll('#hb .lang button').forEach(function(b){b.onclick=function(){L=b.getAttribute('data-l');try{localStorage.setItem('hb-lang',L)}catch(e){}applyLang()}});
+
+function show(id){['hb-story','hb-q','hb-res','hb-thanks'].forEach(function(x){$(x).classList.toggle('hide',x!==id)});var el=$(id);if(el.getBoundingClientRect().top<0)el.scrollIntoView({behavior:'smooth'})}
+
+function renderStory(){var s=t('story'),n=s.length;$('hb-semo').textContent=s[si][0];
+ var tx=$('hb-stext');tx.textContent=s[si][1];tx.style.animation='none';tx.offsetHeight;tx.style.animation='';
+ $('hb-dots').innerHTML=s.map(function(_,k){return '<i class="'+(k<=si?'on':'')+'"></i>'}).join('');
+ $('hb-snext').textContent=si===n-1?t('start'):t('next');$('hb-sback').style.display=si?'':'none';$('hb-sskip').classList.toggle('hide',si===n-1)}
+$('hb-snext').onclick=function(){if(si<t('story').length-1){si++;renderStory()}else startQ()};
+$('hb-sback').onclick=function(){if(si>0){si--;renderStory()}};
+$('hb-sskip').onclick=startQ;
+function startQ(){qi=0;show('hb-q');renderQ()}
+
+function renderQ(){var f=flow(),id=f[qi],q=t('q')[id];$('hb-prog').style.width=((qi+1)/(f.length+1)*100)+'%';
+ $('hb-qt').textContent=q[0];$('hb-qh').textContent=q[1];var box=$('hb-opts');box.innerHTML='';box.className='opts'+(id==='y26'?' grid':'');
+ opts(id).forEach(function(o){var b=document.createElement('button');b.type='button';b.className='opt';
+  var sel=id==='pain'?a.pain.indexOf(o[0])>=0:a[id]===o[0];if(sel)b.classList.add('sel');
+  if(o[1]){var e=document.createElement('span');e.className='em';e.textContent=o[1];b.appendChild(e)}
+  var s=document.createElement('span');s.textContent=o[2];b.appendChild(s);
+  b.onclick=function(){if(id==='pain'){var k=a.pain.indexOf(o[0]);if(k>=0)a.pain.splice(k,1);else if(a.pain.length<3)a.pain.push(o[0]);renderQ()}
+   else{a[id]=o[0];if(id==='age'||id==='cov')delete a.y26;renderQ();setTimeout(next,200)}};box.appendChild(b)});
+ var last=qi===f.length-1;$('hb-next').textContent=last?t('seePlan'):t('next');
+ $('hb-next').disabled=id==='pain'?!a.pain.length:!a[id];$('hb-next').classList.toggle('hide',id!=='pain'&&!last&&!a[id])}
+function next(){var f=flow();if(qi<f.length-1){qi++;renderQ()}else{done={};show('hb-res');renderRes()}}
+$('hb-next').onclick=next;
+$('hb-back').onclick=function(){if(qi>0){qi--;renderQ()}else{show('hb-story')}};
+
+/* ---------- results ---------- */
+function has(p){return a.pain.indexOf(p)>=0}
+function tasks(){var L2=[];
+ L2.push({id:'rem',k:'tRem',ic:'📅',act:'ics'});
+ if(has('cost')||a.brand!=='unsure'||a.cov==='none')L2.push({id:'ins',k:'tIns',ic:'💊',act:'link',url:'https://getinsulin.org',tiny:'insTiny'});
+ if(a.cov==='job'||(a.cov==='unsure'&&a.age!=='u18'))L2.push({id:'hr',k:'tHR',ic:'✉️',act:'copy',txt:'hr'});
+ if(a.cov==='parent'&&a.age!=='a26')L2.push({id:'t26',k:'t26c',ic:'🎂',act:'link',url:L==='es'?'https://www.cuidadodesalud.gov':'https://www.healthcare.gov'});
+ if(a.cov==='market'||a.cov==='none')L2.push({id:'mk',k:'tMk',ic:'🛡️',act:'link',url:L==='es'?'https://www.cuidadodesalud.gov':'https://www.healthcare.gov'});
+ if(has('supplies')||has('new'))L2.push({id:'ph',k:'tPh',ic:'📞',act:'copy',txt:'ph'});
+ if(has('insurance')||has('paperwork'))L2.push({id:'den',k:'tDen',ic:'🗂️',act:'copy',txt:'den'});
+ if(has('work'))L2.push({id:'work',k:'tWork',ic:'🏫',act:'copy',txt:'work'});
+ if(has('new'))L2.push({id:'new',k:'tNew',ic:'🌱',act:'list'});
+ if(has('alone')||has('new'))L2.push({id:'com',k:'tCom',ic:'🫂',act:'links'});
+ if(GUIDE_URL)L2.push({id:'guide',k:'tGuide',ic:'📘',act:'link',url:GUIDE_URL});
+ return L2}
+function remItems(){var r=['sup','pa','ded'];if(a.cov==='job'||a.cov==='unsure')r.push('oe');if(a.cov==='market'||a.cov==='none')r.push('mk');if(a.y26)r.push('t26');return r}
+
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function renderRes(){var box=$('hb-tasks');box.innerHTML='';var list=tasks();
+ list.forEach(function(k){var c=t(k.k),d=el('div','task'+(done[k.id]?' ok':''));d.id='hb-t-'+k.id;
+  var h=el('h3');h.appendChild(el('span',null,k.ic));h.appendChild(el('span',null,c[0]));d.appendChild(h);d.appendChild(el('p',null,c[1]));
+  if(k.act==='ics'){var p2=el('p','tiny',t('remList')+remItems().map(function(x){return t('rem')[x][0].replace('T1D: ','')}).join(' · '));d.insertBefore(p2,d.lastChild.nextSibling)}
+  if(k.act==='list'){var ul=el('ul');ul.style.cssText='margin:0;padding-left:20px';t('newL').forEach(function(x){ul.appendChild(el('li',null,x))});d.appendChild(ul)}
+  if(k.act==='links'){var lk=el('div','links');t('com').forEach(function(x){var A=el('a');A.href='https://'+x[1];A.target='_blank';A.rel='noopener';A.textContent=x[0];A.appendChild(el('span',null,x[2]));A.onclick=function(){mark(k.id)};lk.appendChild(A)});d.appendChild(lk)}
+  if(c[2]){var b;if(k.act==='link'){b=el('a','btn '+(done[k.id]?'done':'blue'),done[k.id]?'✓ '+c[2]:c[2]);b.href=k.url;b.target='_blank';b.rel='noopener';b.onclick=function(){mark(k.id)}}
+   else{b=el('button','btn '+(done[k.id]?'done':'blue'),done[k.id]?(k.act==='ics'?t('added'):'✓ '+c[2]):c[2]);b.type='button';
+    b.onclick=function(){if(k.act==='ics')ics();else copy(t(k.txt));mark(k.id)}}
+   d.appendChild(b)}
+  if(k.act==='copy'){var pre=el('p','tiny',t(k.txt));pre.style.whiteSpace='pre-line';pre.style.background='#F6F8FB';pre.style.padding='10px 12px';pre.style.borderRadius='12px';d.appendChild(pre)}
+  if(k.tiny)d.appendChild(el('p','tiny',t(k.tiny)));
+  box.appendChild(d)});
+ var n=list.filter(function(k){return k.act!=='list'}).length,dn=list.filter(function(k){return done[k.id]}).length;
+ $('hb-done-bar').style.width=(n?dn/n*100:0)+'%';$('hb-done-txt').textContent=dn+' / '+n+' '+t('done');
+ $('hb-tags').value=['home-base','lang-'+L,'cov-'+a.cov,'age-'+a.age,'brand-'+a.brand].concat(a.pain.map(function(p){return 'pain-'+p})).join(',');
+ $('hb-ans').value=JSON.stringify(a)+' | lang='+L}
+function mark(id){done[id]=1;setTimeout(renderRes,250)}
+
+function toast(m){var e=$('hb-toast');e.textContent=m;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){e.classList.remove('on')},2200)}
+function copy(s){var ok=function(){toast(t('copied'))};
+ if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(s).then(ok,function(){fb(s);ok()})}else{fb(s);ok()}}
+function fb(s){var ta=document.createElement('textarea');ta.value=s;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(ta)}
+
+/* ---------- calendar file ---------- */
+function d8(d){return d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')}
+function esc(s){return s.replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\n/g,'\\n')}
+function fold(line){var out=[],u=unescape(encodeURIComponent(line));if(u.length<=73)return line;
+ var cur='',len=0;for(var ch of line){var b=unescape(encodeURIComponent(ch)).length;if(len+b>73){out.push(cur);cur=' ';len=1}cur+=ch;len+=b}out.push(cur);return out.join('\r\n')}
+function ev(key,start,rrule,n){var r=t('rem')[key],now=new Date();
+ var L3=['BEGIN:VEVENT','UID:hb-'+key+'-'+now.getTime()+'-'+n+'@t1dhomebase','DTSTAMP:'+now.toISOString().replace(/[-:]/g,'').replace(/\.\d+/,''),
+  'DTSTART;VALUE=DATE:'+d8(start),'DTEND;VALUE=DATE:'+d8(new Date(start.getFullYear(),start.getMonth(),start.getDate()+1)),
+  'SUMMARY:'+esc(r[0]),'DESCRIPTION:'+esc(r[1])];if(rrule)L3.push('RRULE:'+rrule);
+ L3.push('BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+esc(r[0]),'TRIGGER:PT9H','END:VALARM','END:VEVENT');return L3}
+function nextDate(m,d){var now=new Date(),x=new Date(now.getFullYear(),m,d);if(x<=now)x=new Date(now.getFullYear()+1,m,d);return x}
+function buildICS(){var now=new Date(),L4=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//T1D Home Base//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH'],n=0;
+ var items=remItems();
+ items.forEach(function(k){var s,rr;
+  if(k==='sup'){s=new Date(now.getFullYear(),now.getMonth(),now.getDate()+2);rr='FREQ=MONTHLY'}
+  else if(k==='pa'){s=new Date(now.getFullYear(),now.getMonth(),now.getDate()+7);rr='FREQ=MONTHLY;INTERVAL=3'}
+  else if(k==='ded'){s=nextDate(11,1);rr='FREQ=YEARLY'}
+  else if(k==='oe'){s=nextDate(9,1);rr='FREQ=YEARLY'}
+  else if(k==='mk'){s=nextDate(9,25);rr='FREQ=YEARLY'}
+  else if(k==='t26'){var y=+a.y26;s=new Date(y,0,2);if(s<=now)s=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1);rr=null}
+  L4=L4.concat(ev(k,s,rr,n++))});
+ L4.push('END:VCALENDAR');return L4.map(fold).join('\r\n')+'\r\n'}
+function ics(){var blob=new Blob([buildICS()],{type:'text/calendar;charset=utf-8'}),u=URL.createObjectURL(blob),A=document.createElement('a');
+ A.href=u;A.download='t1d-reminders.ics';document.body.appendChild(A);A.click();setTimeout(function(){URL.revokeObjectURL(u);A.remove()},1500);toast(t('added'))}
+
+$('hb-restart').onclick=function(){a={pain:[]};done={};startQ()};
+$('hb-askf').onsubmit=function(){$('hb-ans').value=JSON.stringify(a)+' | lang='+L;try{localStorage.setItem('hb-sent','1')}catch(e){}return true};
+$('hb-mailf').onsubmit=function(){try{localStorage.setItem('hb-sent','1')}catch(e){}return true};
+
+window.HB={_a:function(){return a},_ics:buildICS,_set:function(x){a=x}};
+applyLang();
+if(/contact_posted=true/.test(location.search)){try{if(localStorage.getItem('hb-sent')){localStorage.removeItem('hb-sent');show('hb-thanks')}}catch(e){}}
+})();
+</script>
+</div>

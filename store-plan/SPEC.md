@@ -155,3 +155,23 @@ All emails/posts drafted by Claude, sent only after owner "yes". Community space
 
 # Spec: "First Adult Year with T1D" guide (free PDF lead magnet, 2026-12-19, owner yes)
 For: young T1Ds (~16–26) handling it alone (the owner's story). Plain words, big-brother tone. Sections: insurance at 26 + job vs marketplace + state cap; insurance words in plain English; a supply system that doesn't run out; paying less (maker $35 programs, GetInsulin.org, store-brand needles, HSA/FSA, year-end timing); moving to an adult endo; your rights at work and school + a paper trail; emergency basics; budgeting for diabetes; your people. Ends with a checklist and the Relief Check CTA. No medical advice. File: store-plan/make_first_year_guide.py → First-Adult-Year-with-T1D.pdf.
+
+---
+
+# Spec: T1D Home Base (interactive, replaces the long guide as the front door), 2026-12-19
+Owner feedback: "nobody cares about a 9-page doc". Wants it interactive and warm ("feel at home"), and doing the work FOR people. Users should do almost nothing.
+- **What:** one mobile page (self-contained HTML, Shopify page body). English/Spanish toggle (owner is Dominican; feel at home).
+- **Story strip:** 6 tap-through cards with the owner's real story: DR → NY at 7, shelters, many schools, NY→MA, coma at 16 → T1D, overpaid $170/wk, built this. Faceless; no name.
+- **4 taps, ~30 sec:** coverage situation; age (or the year they turn 26); what's hardest (up to 3); insulin maker.
+- **"We did it for you" results.** Each card has ONE button:
+  - Add reminders to phone (.ics: monthly supply check, prior-auth check, Dec deductible-reset reminder, plus "coverage ends" 60 days before 26 if on a parent's plan)
+  - Copy HR message
+  - Copy pharmacy script
+  - Open insulin savings finder (GetInsulin.org)
+  - Copy accommodation email
+  - Community links
+  - Big "Do it for me" handoff: email + optional note → store contact form with answers attached → a real person replies
+- **Signup:** newsletter form tagged `home-base, lang-*, cov-*, age-*, pain-*`.
+- **Rules:** no medical, dosing or food advice. Every template says to check with your plan, HR or care team. The full PDF guide stays as an optional "save it" download.
+- **Test:** Playwright EN+ES flow, .ics validity, copy buttons, no JS errors, mobile screenshots.
+- **File:** store-plan/home-base/t1d-home-base.html. Goes live only on owner yes.

@@ -17,6 +17,7 @@ This repo runs a one-person digital-products business on Shopify. Claude does th
 | **T1D Autopilot** (main bet) | $14 (compare $19) | t1d-autopilot/Code.gs (Google Sheet + Apps Script) | DRAFT in Shopify (gid://shopify/Product/15605633745054), photo added. Built + simulated (18/18 tests). Needs: owner's 5-min real Google install → template copy link + setup guide PDF |
 | Our Story page (founder story) | — | store-plan/founder-story.md | UNPUBLISHED page (gid://shopify/Page/167694925982). Owner OK'd sharing story 2026-12-19 |
 | Welcome email sequence (5 + monthly) | — | store-plan/emails/welcome-sequence.md | DRAFT text only. Not set up in Shopify Email yet; needs owner yes to turn on |
+| **T1D Home Base** (new front door) | free | store-plan/home-base/t1d-home-base.html | NOT on Shopify yet. EN/ES, owner's story cards, 4 taps → done-for-you plan (phone reminders .ics, copy-paste HR/pharmacy/work scripts, "Do it for me" form). 42/42 Playwright checks. First Adult Year PDF = optional backup |
 | Diabetes Relief Check quiz page | free (lead magnet) | store-plan/quiz/diabetes-relief-check.html | UNPUBLISHED page (gid://shopify/Page/167679328414). Tags signups by pain; "own words" box → store inbox → Claude drafts replies, owner sends |
 
 Listing copy: `store-plan/listings.md`. Mockups: `store-plan/images/`. Rebuild PDFs with `python3 store-plan/make_planner.py <out>` / `make_savings_pack.py <out>`.
