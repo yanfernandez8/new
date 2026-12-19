@@ -5,3 +5,4 @@
 - 2026-12-19 — Created all 3 products as Shopify drafts via GraphQL (prices, descriptions, SEO, no shipping, photos). Still need: Digital Products app to attach PDFs; plan still reads trial.
 - 2026-12-19 — Made 5 Pinterest pin images (store-plan/pins/). Waiting on owner: Digital Downloads app + PDFs attached, paid plan.
 - 2026-12-19 — Owner (T1D) approved new direction: T1D Autopilot (Google Sheet that automates diabetes admin). Spec written in SPEC.md. Next: build sheet + Apps Script, owner dogfoods 7 days.
+- 2026-12-19 — Built T1D Autopilot (Apps Script) + 18 tests + 6-month user sim (92% fewer out-of-supply days) + 26-week funnel sim (quiz front door 1.4x). Next: owner 5-min real install test, quiz page, setup video, listing draft.

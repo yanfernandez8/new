@@ -88,3 +88,10 @@ Diabetes care is ~95% admin that falls on the patient: remembering insulin, reor
 - Google shows an "unverified app" warning when the buyer turns on the script → setup guide must walk them through it calmly; some buyers will drop off here.
 - Savings programs change → re-check monthly (add to `/sales-check`).
 - Health topic → stricter ad rules on Meta/TikTok for paid ads (organic first anyway).
+
+## Update 2026-12-19 (after simulation)
+- **Alerts are timed from delivery:** each supply has "Delivery takes (days)". There is a "Reorder this week" heads-up at delivery+7 days, a daily "ORDER TODAY" at delivery+2 until "Ordered on" is filled in, a "did it arrive?" check every 3 days after, and OUT daily. Setup setting = extra warning days (default 7).
+- **"Unopened on hand" excludes the unit in use** (the sim showed counting it is worse than no tool).
+- **Front door = "Diabetes Relief Check" quiz** (owner idea): "What's your #1 diabetes headache?" (running out of supplies / remembering insulin / cost / insurance fights / just diagnosed / my kid has T1D / travel) → type (T1, T2 on insulin, parent) → insurance type → email → a personalized email plan pointing to the matching free fix + Autopilot. Admin and life problems only; medical questions → "ask your care team". Collect the minimum data; privacy note on the form.
+- **Fix the biggest leak next:** a setup video plus a no-script "Lite" mode (formulas + calendar file, no Google warning).
+- Results: `store-plan/funnel-sim-results.md`.
