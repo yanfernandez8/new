@@ -95,3 +95,26 @@ Diabetes care is ~95% admin that falls on the patient: remembering insulin, reor
 - **Front door = "Diabetes Relief Check" quiz** (owner idea): "What's your #1 diabetes headache?" (running out of supplies / remembering insulin / cost / insurance fights / just diagnosed / my kid has T1D / travel) → type (T1, T2 on insulin, parent) → insurance type → email → a personalized email plan pointing to the matching free fix + Autopilot. Admin and life problems only; medical questions → "ask your care team". Collect the minimum data; privacy note on the form.
 - **Fix the biggest leak next:** a setup video plus a no-script "Lite" mode (formulas + calendar file, no Google warning).
 - Results: `store-plan/funnel-sim-results.md`.
+
+---
+
+# Spec: "Diabetes Partner" services (proposed 2026-12-19, owner idea — NOT approved to build yet)
+
+## Problem
+Auto-refill exists at pharmacies and supply companies, but it fails silently (refills run out, prior auths expire, insurance resets in January, formulary changes). Prices vary a lot by route (insurance vs maker $35 program/copay card vs cash discount vs 90-day vs mail-order), and nobody compares them.
+
+## What we can't do
+Buy, resell, or place orders for Rx supplies (pharmacy/DME licenses). Change prescriptions. Give medical advice.
+
+## Offers
+1. **Savings Audit, ~$39 one-time, refund if we find no savings.** Customer fills an intake (supplies, brands, insurance type, pharmacy/supplier, current monthly cost). Claude researches every route; owner reviews; customer gets a 1-page "cheapest way to get each item" plan plus call scripts. **First thing to test: 5 audits by hand.**
+2. **Diabetes Partner, ~$15/mo (after audits prove demand).** We set up auto-refills with them, track refills remaining, prior-auth expiry and insurance changes, price-check each refill, draft insurance letters, and send a January reset checklist. We contact pharmacies/insurers only with a signed authorization form from the customer.
+3. Autopilot Pro add-on: a "refill request" button that writes a ready email/letter to their pharmacy (customer sends).
+
+## Guardrails
+- Written authorization before contacting anyone for a customer. Minimum data, stored securely, never sold. No medical advice — "ask your doctor" only.
+- Before charging for #2: check patient-advocate rules (state) and privacy duties (FTC Health Breach Notification Rule) with a lawyer.
+- Every customer-facing email goes out only after owner approval (CLAUDE.md gate).
+
+## Success measures
+- 5 paid audits; at least 3 find savings > $39; at least 2 say they'd pay monthly.
