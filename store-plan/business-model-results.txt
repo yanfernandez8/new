@@ -1,0 +1,25 @@
+5000 simulated years. 10th pct / MEDIAN / 90th pct
+
+People reached in year 1
+  Visitors                      4,377 / 15,579 / 54,045
+  Took quiz + joined list        746 / 2,808 / 10,325
+  Bought Autopilot ($14)         57 / 216 / 804
+  Bought Savings Audit ($39)     10 / 40 / 161
+  Diabetes Partner members, M12  4 / 16 / 62
+
+Money (after refunds, fees, $39/mo store plan, lawyer check)
+  Year-1 profit                  $73 / $3,814 / $17,677
+  Month-12 profit                $169 / $792 / $3,241
+  Month-12 recurring (members)   $58 / $236 / $935
+  Chance year 1 loses money      9%
+
+Your time
+  Hours/week needed in month 12  1.2 / 4.9 / 20.0
+
+Median year, month by month (profit $):
+  M1:94  M2:114  M3:136  M4:-521  M5:237  M6:296  M7:361  M8:433  M9:515  M10:607  M11:712  M12:831
+
+What it takes:
+  $1,000/mo from memberships alone = 67 members (~12 hrs/week)
+  $3,000/mo from memberships alone = 200 members (~35 hrs/week)
+  $5,000/mo from memberships alone = 333 members (~58 hrs/week)
