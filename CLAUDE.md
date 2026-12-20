@@ -36,11 +36,18 @@ Faceless only: Pinterest pins (main), faceless TikTok/Reels (screen recordings +
 4. Don't claim something will make money. Show numbers and assumptions.
 5. Before building anything new, write or update a spec in `store-plan/SPEC.md` first.
 
-## Model routing
-- **Main session (big model):** strategy, pricing, deciding what to build, reviewing output, anything touching the store.
-- **`content-writer` agent (Haiku):** pin titles, captions, video scripts, product descriptions, blog drafts — bulk writing from a clear brief.
-- **`researcher` agent (Sonnet):** web research on trends, competitor prices, keywords. Returns a short summary with sources.
-- Cheap agents never get write access to Shopify, email, or social — they hand drafts back for review.
+## Company structure (how work gets done)
+- **Owner** says yes or no to anything public or that costs money.
+- **Head Manager** (main session, big model) thinks, decides, briefs departments and reviews the final work. It is the ONLY one that touches Shopify, email, social or Drive, and the only one that talks to the owner.
+- **Departments.** Each runs thinker → doer → checker:
+  | Dept | Thinker | Doer | Checker |
+  |---|---|---|---|
+  | Growth (traffic, content) | growth-strategist | content-writer | growth-reviewer |
+  | Product (pages, sheets, tools) | product-architect | product-builder | product-qa |
+  | Care (customer replies, emails) | care-planner | care-writer | care-reviewer |
+  Shared: `researcher` for web facts.
+- Run a job with the `dept` skill (`.claude/skills/dept/SKILL.md`). Log decisions in `store-plan/DECISIONS.md`.
+- Department agents never get write access to Shopify, email or social. They hand drafts back.
 
 ## Log
 Append one line per session to `store-plan/LOG.md`: date, what changed, what's next.

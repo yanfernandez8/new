@@ -175,3 +175,25 @@ Owner feedback: "nobody cares about a 9-page doc". Wants it interactive and warm
 - **Rules:** no medical, dosing or food advice. Every template says to check with your plan, HR or care team. The full PDF guide stays as an optional "save it" download.
 - **Test:** Playwright EN+ES flow, .ics validity, copy buttons, no JS errors, mobile screenshots.
 - **File:** store-plan/home-base/t1d-home-base.html. Goes live only on owner yes.
+
+---
+
+# Spec: Company structure (agent org chart), 2026-12-20
+Owner ask: "a head manager that thinks and makes decisions, then departments where someone thinks, someone reviews, and one executes."
+- **Owner:** final yes on anything public or that costs money (unchanged gate).
+- **Head Manager = main session (big model):**
+  - Picks what to work on, writes the brief, approves plans, makes the final call.
+  - The ONLY one that touches Shopify, email, social or Drive, and the only one that talks to the owner.
+- **Departments:** Growth (traffic and content), Product (pages, sheets, tools), Care (customer replies and emails). Each has 3 roles:
+  - **Thinker** (sonnet, read and research only): turns the brief into a plan with options and a recommendation.
+  - **Doer** (haiku for writing, sonnet for building): makes the thing from the approved plan. Writes files only in store-plan/ drafts or build folders.
+  - **Checker** (sonnet, read-only plus tests or fact-check): returns PASS / FIX / BLOCK against the house rules.
+- **Shared:** researcher (web facts).
+- **Flow (`dept` skill):** Head brief → Thinker plan → Head approves → Doer makes → Checker reviews (max 2 fix loops) → Head decides → owner yes if public. Each decision is one line in store-plan/DECISIONS.md.
+- **House rules every agent gets:**
+  - no medical, dosing or food advice
+  - no promised results; show numbers and assumptions
+  - facts need a source
+  - faceless, owner's privacy, never the owner's email
+  - plain words, EN/ES where the customer sees it
+  - nothing posts, sends or publishes without the owner.

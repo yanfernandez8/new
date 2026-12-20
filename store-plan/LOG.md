@@ -16,3 +16,4 @@
 - 2026-12-19 — Owner OK'd sharing his story. Wrote 5-email welcome sequence + monthly Savings Drop (store-plan/emails/), created UNPUBLISHED 'Our Story' page in Shopify. Next: owner reviews; set up emails in Shopify Email on yes.
 - 2026-12-19: Built First-Adult-Year-with-T1D.pdf (9-page free guide, make_first_year_guide.py). Week-1 faceless posts drafted + reviewed (drafts/week1-posts.md). Next: owner yes on posts; upload guide as quiz/email freebie.
 - 2026-12-19: Owner said 9-page guide too long → built T1D Home Base (interactive EN/ES, story cards w/ DR→NY→shelters→coma story, 4 taps, done-for-you actions). Founder story updated. Next: owner yes → put on Shopify as unpublished page, then publish.
+- 2026-12-20: Set up company structure: Head Manager + Growth/Product/Care depts (thinker/doer/checker agents), dept skill, DECISIONS.md. Next: first job through the org.
